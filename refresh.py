@@ -6,6 +6,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
+from time import sleep
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -101,10 +103,18 @@ def linktree(document):
 
 def retrieve(url):
     req = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.8"})
-    with urlopen(req, timeout=20) as response:
-        if urlsplit(response.url).hostname != urlsplit(url).hostname:
-            raise ValueError("Unexpected source redirect")
-        data = response.read(6_000_001)
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=20) as response:
+                if urlsplit(response.url).hostname != urlsplit(url).hostname:
+                    raise ValueError("Unexpected source redirect")
+                data = response.read(6_000_001)
+            break
+        except (URLError, TimeoutError) as error:
+            temporary = not isinstance(error, HTTPError) or error.code in (429, 500, 502, 503, 504)
+            if attempt == 2 or not temporary:
+                raise
+            sleep(2 ** attempt)
     if len(data) > 6_000_000:
         raise ValueError("Source response too large")
     return data.decode("utf-8")
@@ -126,8 +136,12 @@ def refresh(read=retrieve):
         try:
             found = {item["id"]: item for item in parse(read(url))}
         except (OSError, ValueError, TypeError, KeyError, ET.ParseError) as error:
-            status["error"] = "Public source unavailable or its response could not be verified."
-            print(f"{source} failed ({type(error).__name__})", file=sys.stderr)
+            status["error"] = (
+                f"Public source returned HTTP {error.code}." if isinstance(error, HTTPError)
+                else "Public source unavailable or its response could not be verified."
+            )
+            detail = str(error) if type(error) is ValueError else status["error"]
+            print(f"{source} failed: {detail}", file=sys.stderr)
             failed = True
             continue
         status.update(lastSuccess=now, error=None, count=len(found))
