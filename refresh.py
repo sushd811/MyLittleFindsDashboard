@@ -1,10 +1,10 @@
 """Build a public dashboard feed from the three brand sources."""
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from html.parser import HTMLParser
 from pathlib import Path
 from time import sleep
 from urllib.error import HTTPError, URLError
@@ -21,31 +21,32 @@ URLS = {
 FEED = Path(__file__).with_name("feed.json")
 
 
-class Metadata(HTMLParser):
-    def __init__(self, document):
-        super().__init__()
-        self.meta = {}
-        self.feed(document)
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "meta":
-            attrs = dict(attrs)
-            if attrs.get("property", "").startswith("og:"):
-                self.meta[attrs["property"]] = attrs.get("content", "")
+class SourceNeedsAuthorization(ValueError):
+    """The scheduled runner needs access from the source account owner."""
 
 
-def instagram(document):
-    meta = Metadata(document).meta
-    if urlsplit(meta.get("og:url", "")).path.strip("/") != HANDLE:
-        raise ValueError("Profile identity missing")
-    counts = re.search(r"([\d,]+) Followers,\s*([\d,]+) Following,\s*([\d,]+) Posts?\b",
-                       meta.get("og:description", ""), re.I)
-    if not counts:
-        raise ValueError("Public profile counts missing")
-    followers, following, posts = [int(value.replace(",", "")) for value in counts.groups()]
+def instagram(read):
+    token = os.environ.get("INSTAGRAM_ACCESS_TOKEN", "").strip()
+    if not token:
+        raise SourceNeedsAuthorization("Instagram refresh needs authorization from the account owner.")
+    fields = "username,followers_count,follows_count,media_count"
+    url = f"https://graph.instagram.com/v27.0/me?fields={fields}"
+    try:
+        profile = json.loads(read(url, bearer=token))
+    except HTTPError as error:
+        if error.code in (400, 401, 403):
+            raise SourceNeedsAuthorization("Instagram rejected the connection. Check or renew Meta authorization.") from None
+        raise
+    if not isinstance(profile, dict) or str(profile.get("username", "")).lower() != HANDLE:
+        raise ValueError("Instagram did not identify the configured profile")
+    counts = [profile.get(field) for field in ("followers_count", "follows_count", "media_count")]
+    if any(type(count) is not int or count < 0 for count in counts):
+        raise ValueError("Instagram did not supply valid public profile counts")
+    followers, following, posts = counts
     return [{
         "id": "instagram-profile", "kind": "Profile", "title": "Instagram profile",
-        "url": URLS["Instagram"], "summary": f"{posts:,} {'post' if posts == 1 else 'posts'} · {followers:,} followers · {following:,} following",
+        "url": URLS["Instagram"],
+        "summary": f"{posts:,} {'post' if posts == 1 else 'posts'} · {followers:,} followers · {following:,} following",
     }]
 
 
@@ -73,36 +74,14 @@ def youtube(document):
     return records
 
 
-def linktree(document):
-    match = re.search(r'<script\b[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', document, re.S)
-    if not match:
-        raise ValueError("Public link data missing")
-    page = json.loads(match[1])["props"]["pageProps"]
-    if page["username"].lower() != HANDLE or any(page.get(key) for key in (
-        "hasPagePassword", "hasSensitiveContent", "isPreview", "isDraftSession",
-    )):
-        raise ValueError("Visible profile identity could not be verified")
-    entries = page["links"]
-    if not isinstance(entries, list):
-        raise ValueError("Unexpected link data")
-    records = []
-    for entry in entries:
-        if entry.get("type") != "CLASSIC" or entry.get("locked") or not entry.get("url"):
-            continue
-        title = " ".join(entry.get("title", "").split())
-        number = re.search(r"\bFind\s*#(\d+)\b", title, re.I)
-        if not number or not title:
-            continue
-        # Use the public list and omit affiliate redirect and tracking identifiers.
-        records.append({
-            "id": f"find-{int(number[1])}", "kind": "Product", "title": title,
-            "url": URLS["Linktree"], "summary": "Listed on Shop My Finds · advertised price",
-        })
-    return records
+def linktree():
+    raise SourceNeedsAuthorization("Linktree refresh needs an authorized connection. The last verified listings are shown.")
 
 
-def retrieve(url):
+def retrieve(url, *, bearer=None):
     req = Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US,en;q=0.8"})
+    if bearer:
+        req.add_unredirected_header("Authorization", f"Bearer {bearer}")
     for attempt in range(3):
         try:
             with urlopen(req, timeout=20) as response:
@@ -125,16 +104,21 @@ def refresh(read=retrieve):
     now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     events = []
     checks = (
-        ("Instagram", URLS["Instagram"], instagram),
-        ("YouTube", f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}", youtube),
-        ("Linktree", URLS["Linktree"], linktree),
+        ("Instagram", lambda: instagram(read)),
+        ("YouTube", lambda: youtube(read(f"https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}"))),
+        ("Linktree", linktree),
     )
     failed = False
-    for source, url, parse in checks:
+    for source, get_records in checks:
         status = state["sources"].setdefault(source, {"url": URLS[source], "lastSuccess": None})
         status["lastAttempt"] = now
         try:
-            found = {item["id"]: item for item in parse(read(url))}
+            found = {item["id"]: item for item in get_records()}
+        except SourceNeedsAuthorization as error:
+            status["error"] = str(error)
+            print(f"{source}: {error}", file=sys.stderr)
+            failed = True
+            continue
         except (OSError, ValueError, TypeError, KeyError, ET.ParseError) as error:
             status["error"] = (
                 f"Public source returned HTTP {error.code}." if isinstance(error, HTTPError)
