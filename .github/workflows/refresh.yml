@@ -1,0 +1,55 @@
+name: Refresh and deploy The Little Finds
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2,7,16 * * *"
+concurrency:
+  group: little-finds-pages
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    outputs:
+      check: ${{ steps.refresh.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify and refresh public sources
+        id: refresh
+        continue-on-error: true
+        run: python3 refresh.py
+      - name: Save the feed and source status
+        run: |
+          git add feed.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh Little Finds public feed"
+          git push origin HEAD:main
+      - name: Stage public files
+        run: |
+          mkdir public
+          cp index.html dashboard.js style.css feed.json public/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: pages
+      - name: Report partial or failed source checks
+        if: needs.refresh.outputs.check == 'failure'
+        run: exit 1

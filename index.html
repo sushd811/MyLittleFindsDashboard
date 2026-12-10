@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Public source monitoring for The Little Finds.">
+  <title>The Little Finds · Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./dashboard.js" defer></script>
+</head>
+<body>
+  <header><div class="shell masthead">
+    <a class="brand" href="./"><span aria-hidden="true">✦</span> The Little Finds</a>
+    <nav aria-label="Sections"><a href="#records">Records</a><a href="#activity">Activity</a><a href="#sources">Sources</a></nav>
+  </div></header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div><p class="eyebrow">THE LITTLE FINDS</p><h1 id="page-title">Launch dashboard</h1>
+      <p>Track public product listings, Instagram activity and YouTube uploads.</p></div>
+      <div class="clock"><span>Next scheduled refresh</span><strong id="next">—</strong><small>Daily at 08:00, 13:00 and 22:00 IST</small></div>
+    </section>
+    <dl class="metrics">
+      <div><dt>Products listed</dt><dd id="products">—</dd></div>
+      <div><dt>Public uploads seen</dt><dd id="videos">—</dd></div>
+      <div><dt>Last successful refresh</dt><dd id="last" class="date">—</dd><small id="sync" role="status">Loading feed…</small></div>
+    </dl>
+    <div class="panels">
+      <section class="panel" id="records" aria-labelledby="records-title">
+        <div class="section-head"><h2 id="records-title">Records</h2><a href="./feed.json">JSON feed</a></div>
+        <div class="filters"><label>Search<input id="search" type="search" placeholder="Search records"></label>
+          <label>Source<select id="platform"><option value="">All sources</option><option>Instagram</option><option>YouTube</option><option>Linktree</option></select></label>
+          <label>Type<select id="kind"><option value="">All types</option><option>Product</option><option>Profile</option><option>Video</option></select></label></div>
+        <p id="count" class="muted" aria-live="polite"></p><ul id="list" class="record-list"></ul>
+      </section>
+      <section class="panel" id="activity" aria-labelledby="activity-title">
+        <h2 id="activity-title">Recent changes</h2><ul id="events" class="record-list"></ul>
+      </section>
+    </div>
+    <section id="sources" aria-labelledby="sources-title"><h2 id="sources-title">Public sources</h2><div id="source-list" class="source-list"></div></section>
+  </main>
+  <footer class="shell">The Little Finds · Public source dashboard</footer>
+</body>
+</html>
