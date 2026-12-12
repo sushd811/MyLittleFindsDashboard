@@ -1,25 +1,25 @@
 {
-  "lastAttempt": "2026-12-12T03:57:59Z",
+  "lastAttempt": "2026-12-12T08:59:26Z",
   "lastSuccess": "2026-12-10T21:59:44Z",
   "sources": {
     "Instagram": {
       "url": "https://www.instagram.com/thelittlefindsbyme/",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-12T03:57:59Z",
+      "lastAttempt": "2026-12-12T08:59:26Z",
       "error": "Instagram refresh needs authorization from the account owner.",
       "count": 1
     },
     "YouTube": {
       "url": "https://www.youtube.com/@thelittlefindsbyme",
-      "lastSuccess": "2026-12-12T03:57:59Z",
-      "lastAttempt": "2026-12-12T03:57:59Z",
+      "lastSuccess": "2026-12-12T08:59:26Z",
+      "lastAttempt": "2026-12-12T08:59:26Z",
       "error": null,
-      "count": 1
+      "count": 2
     },
     "Linktree": {
       "url": "https://linktr.ee/thelittlefindsbyme",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-12T03:57:59Z",
+      "lastAttempt": "2026-12-12T08:59:26Z",
       "error": "Linktree refresh needs an authorized connection. The last verified listings are shown.",
       "count": 1
     }
@@ -44,6 +44,16 @@
       "updated": "2026-12-10T21:51:57Z"
     },
     {
+      "id": "youtube-LNyG4SQ9EOg",
+      "kind": "Video",
+      "title": "Bangle Lovers, You Need to See This! 😍 | Velvet Organizer Under ₹500 #Shorts",
+      "url": "https://www.youtube.com/watch?v=LNyG4SQ9EOg",
+      "published": "2026-12-12T08:30:24+00:00",
+      "summary": "18 public views",
+      "source": "YouTube",
+      "updated": "2026-12-12T08:59:26Z"
+    },
+    {
       "id": "youtube-_0N3F9zCEkA",
       "kind": "Video",
       "title": "Pinterest Room Decor for Just ₹291! 😍 | Flipkart Finds #Shorts",
@@ -55,6 +65,13 @@
     }
   ],
   "events": [
+    {
+      "title": "Bangle Lovers, You Need to See This! 😍 | Velvet Organizer Under ₹500 #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-12T08:59:26Z",
+      "type": "Added",
+      "url": "https://www.youtube.com/watch?v=LNyG4SQ9EOg"
+    },
     {
       "title": "Pinterest Room Decor for Just ₹291! 😍 | Flipkart Finds #Shorts",
       "source": "YouTube",
