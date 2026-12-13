@@ -1,25 +1,25 @@
 {
-  "lastAttempt": "2026-12-13T04:13:33Z",
+  "lastAttempt": "2026-12-13T09:17:20Z",
   "lastSuccess": "2026-12-10T21:59:44Z",
   "sources": {
     "Instagram": {
       "url": "https://www.instagram.com/thelittlefindsbyme/",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-13T04:13:33Z",
+      "lastAttempt": "2026-12-13T09:17:20Z",
       "error": "Instagram refresh needs authorization from the account owner.",
       "count": 1
     },
     "YouTube": {
       "url": "https://www.youtube.com/@thelittlefindsbyme",
-      "lastSuccess": "2026-12-13T04:13:33Z",
-      "lastAttempt": "2026-12-13T04:13:33Z",
+      "lastSuccess": "2026-12-13T09:17:20Z",
+      "lastAttempt": "2026-12-13T09:17:20Z",
       "error": null,
       "count": 2
     },
     "Linktree": {
       "url": "https://linktr.ee/thelittlefindsbyme",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-13T04:13:33Z",
+      "lastAttempt": "2026-12-13T09:17:20Z",
       "error": "Linktree refresh needs an authorized connection. The last verified listings are shown.",
       "count": 1
     }
@@ -49,9 +49,9 @@
       "title": "Bangle Lovers, You Need to See This! 😍 | Velvet Organizer Under ₹500 #Shorts",
       "url": "https://www.youtube.com/watch?v=LNyG4SQ9EOg",
       "published": "2026-12-12T08:30:24+00:00",
-      "summary": "92 public views",
+      "summary": "96 public views",
       "source": "YouTube",
-      "updated": "2026-12-13T04:13:33Z"
+      "updated": "2026-12-13T09:17:20Z"
     },
     {
       "id": "youtube-_0N3F9zCEkA",
@@ -65,6 +65,13 @@
     }
   ],
   "events": [
+    {
+      "title": "Bangle Lovers, You Need to See This! 😍 | Velvet Organizer Under ₹500 #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-13T09:17:20Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=LNyG4SQ9EOg"
+    },
     {
       "title": "Bangle Lovers, You Need to See This! 😍 | Velvet Organizer Under ₹500 #Shorts",
       "source": "YouTube",
