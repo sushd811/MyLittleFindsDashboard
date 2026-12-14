@@ -1,25 +1,25 @@
 {
-  "lastAttempt": "2026-12-14T09:57:10Z",
+  "lastAttempt": "2026-12-14T17:58:22Z",
   "lastSuccess": "2026-12-10T21:59:44Z",
   "sources": {
     "Instagram": {
       "url": "https://www.instagram.com/thelittlefindsbyme/",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-14T09:57:10Z",
+      "lastAttempt": "2026-12-14T17:58:22Z",
       "error": "Instagram refresh needs authorization from the account owner.",
       "count": 1
     },
     "YouTube": {
       "url": "https://www.youtube.com/@thelittlefindsbyme",
-      "lastSuccess": "2026-12-14T09:57:10Z",
-      "lastAttempt": "2026-12-14T09:57:10Z",
+      "lastSuccess": "2026-12-14T17:58:22Z",
+      "lastAttempt": "2026-12-14T17:58:22Z",
       "error": null,
-      "count": 3
+      "count": 4
     },
     "Linktree": {
       "url": "https://linktr.ee/thelittlefindsbyme",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-14T09:57:10Z",
+      "lastAttempt": "2026-12-14T17:58:22Z",
       "error": "Linktree refresh needs an authorized connection. The last verified listings are shown.",
       "count": 1
     }
@@ -44,14 +44,24 @@
       "updated": "2026-12-10T21:51:57Z"
     },
     {
+      "id": "youtube-icDJJisUTik",
+      "kind": "Video",
+      "title": "16 Jars + a Rotating Spice Rack Under ₹300? 🌶️ #Shorts",
+      "url": "https://www.youtube.com/watch?v=icDJJisUTik",
+      "published": "2026-12-14T14:30:16+00:00",
+      "summary": "9 public views",
+      "source": "YouTube",
+      "updated": "2026-12-14T17:58:22Z"
+    },
+    {
       "id": "youtube-_GFa8dSYKCo",
       "kind": "Video",
       "title": "Tangled Chains Every Trip? 💗 ₹492 Pink Jewellery Organiser #Shorts",
       "url": "https://www.youtube.com/watch?v=_GFa8dSYKCo",
       "published": "2026-12-14T07:00:34+00:00",
-      "summary": "3 public views",
+      "summary": "25 public views",
       "source": "YouTube",
-      "updated": "2026-12-14T09:57:10Z"
+      "updated": "2026-12-14T17:58:22Z"
     },
     {
       "id": "youtube-LNyG4SQ9EOg",
@@ -75,6 +85,20 @@
     }
   ],
   "events": [
+    {
+      "title": "16 Jars + a Rotating Spice Rack Under ₹300? 🌶️ #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-14T17:58:22Z",
+      "type": "Added",
+      "url": "https://www.youtube.com/watch?v=icDJJisUTik"
+    },
+    {
+      "title": "Tangled Chains Every Trip? 💗 ₹492 Pink Jewellery Organiser #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-14T17:58:22Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=_GFa8dSYKCo"
+    },
     {
       "title": "Tangled Chains Every Trip? 💗 ₹492 Pink Jewellery Organiser #Shorts",
       "source": "YouTube",
