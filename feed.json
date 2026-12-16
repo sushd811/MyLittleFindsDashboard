@@ -1,25 +1,25 @@
 {
-  "lastAttempt": "2026-12-16T03:07:59Z",
+  "lastAttempt": "2026-12-16T08:22:40Z",
   "lastSuccess": "2026-12-10T21:59:44Z",
   "sources": {
     "Instagram": {
       "url": "https://www.instagram.com/thelittlefindsbyme/",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-16T03:07:59Z",
+      "lastAttempt": "2026-12-16T08:22:40Z",
       "error": "Instagram refresh needs authorization from the account owner.",
       "count": 1
     },
     "YouTube": {
       "url": "https://www.youtube.com/@thelittlefindsbyme",
-      "lastSuccess": "2026-12-16T03:07:59Z",
-      "lastAttempt": "2026-12-16T03:07:59Z",
+      "lastSuccess": "2026-12-16T08:22:40Z",
+      "lastAttempt": "2026-12-16T08:22:40Z",
       "error": null,
       "count": 6
     },
     "Linktree": {
       "url": "https://linktr.ee/thelittlefindsbyme",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-16T03:07:59Z",
+      "lastAttempt": "2026-12-16T08:22:40Z",
       "error": "Linktree refresh needs an authorized connection. The last verified listings are shown.",
       "count": 1
     }
@@ -49,9 +49,9 @@
       "title": "2 Mini Handbags Under ₹350 🦋 | 3 Zip Compartments Each #Shorts",
       "url": "https://www.youtube.com/watch?v=Ld68WCbqdSk",
       "published": "2026-12-16T03:00:30+00:00",
-      "summary": "7 public views",
+      "summary": "104 public views",
       "source": "YouTube",
-      "updated": "2026-12-16T03:07:59Z"
+      "updated": "2026-12-16T08:22:40Z"
     },
     {
       "id": "youtube-hhwaWFzDQK4",
@@ -59,9 +59,9 @@
       "title": "360° Mobile Stand Under ₹300 | Portronics Mobot III #Shorts",
       "url": "https://www.youtube.com/watch?v=hhwaWFzDQK4",
       "published": "2026-12-15T11:18:28+00:00",
-      "summary": "11 public views",
+      "summary": "14 public views",
       "source": "YouTube",
-      "updated": "2026-12-16T03:07:59Z"
+      "updated": "2026-12-16T08:22:40Z"
     },
     {
       "id": "youtube-icDJJisUTik",
@@ -69,9 +69,9 @@
       "title": "16 Jars + a Rotating Spice Rack Under ₹300? 🌶️ #Shorts",
       "url": "https://www.youtube.com/watch?v=icDJJisUTik",
       "published": "2026-12-14T14:30:16+00:00",
-      "summary": "71 public views",
+      "summary": "76 public views",
       "source": "YouTube",
-      "updated": "2026-12-16T03:07:59Z"
+      "updated": "2026-12-16T08:22:40Z"
     },
     {
       "id": "youtube-_GFa8dSYKCo",
@@ -105,6 +105,27 @@
     }
   ],
   "events": [
+    {
+      "title": "2 Mini Handbags Under ₹350 🦋 | 3 Zip Compartments Each #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-16T08:22:40Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=Ld68WCbqdSk"
+    },
+    {
+      "title": "360° Mobile Stand Under ₹300 | Portronics Mobot III #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-16T08:22:40Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=hhwaWFzDQK4"
+    },
+    {
+      "title": "16 Jars + a Rotating Spice Rack Under ₹300? 🌶️ #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-16T08:22:40Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=icDJJisUTik"
+    },
     {
       "title": "2 Mini Handbags Under ₹350 🦋 | 3 Zip Compartments Each #Shorts",
       "source": "YouTube",
