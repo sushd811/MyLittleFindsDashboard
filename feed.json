@@ -1,25 +1,25 @@
 {
-  "lastAttempt": "2026-12-17T08:21:12Z",
+  "lastAttempt": "2026-12-17T17:11:09Z",
   "lastSuccess": "2026-12-10T21:59:44Z",
   "sources": {
     "Instagram": {
       "url": "https://www.instagram.com/thelittlefindsbyme/",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-17T08:21:12Z",
+      "lastAttempt": "2026-12-17T17:11:09Z",
       "error": "Instagram refresh needs authorization from the account owner.",
       "count": 1
     },
     "YouTube": {
       "url": "https://www.youtube.com/@thelittlefindsbyme",
-      "lastSuccess": "2026-12-17T08:21:12Z",
-      "lastAttempt": "2026-12-17T08:21:12Z",
+      "lastSuccess": "2026-12-17T17:11:09Z",
+      "lastAttempt": "2026-12-17T17:11:09Z",
       "error": null,
       "count": 7
     },
     "Linktree": {
       "url": "https://linktr.ee/thelittlefindsbyme",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-17T08:21:12Z",
+      "lastAttempt": "2026-12-17T17:11:09Z",
       "error": "Linktree refresh needs an authorized connection. The last verified listings are shown.",
       "count": 1
     }
@@ -49,9 +49,9 @@
       "title": "Rechargeable Study Lamp Under ₹350 💡 | 7 Days, 7 Finds • Ep 1 #Shorts",
       "url": "https://www.youtube.com/watch?v=HXh_Tjt1b4A",
       "published": "2026-12-17T04:30:05+00:00",
-      "summary": "2 public views",
+      "summary": "5 public views",
       "source": "YouTube",
-      "updated": "2026-12-17T08:21:12Z"
+      "updated": "2026-12-17T17:11:09Z"
     },
     {
       "id": "youtube-Ld68WCbqdSk",
@@ -59,9 +59,9 @@
       "title": "2 Mini Handbags Under ₹350 🦋 | 3 Zip Compartments Each #Shorts",
       "url": "https://www.youtube.com/watch?v=Ld68WCbqdSk",
       "published": "2026-12-16T03:00:30+00:00",
-      "summary": "130 public views",
+      "summary": "143 public views",
       "source": "YouTube",
-      "updated": "2026-12-17T08:21:12Z"
+      "updated": "2026-12-17T17:11:09Z"
     },
     {
       "id": "youtube-hhwaWFzDQK4",
@@ -69,9 +69,9 @@
       "title": "360° Mobile Stand Under ₹300 | Portronics Mobot III #Shorts",
       "url": "https://www.youtube.com/watch?v=hhwaWFzDQK4",
       "published": "2026-12-15T11:18:28+00:00",
-      "summary": "22 public views",
+      "summary": "24 public views",
       "source": "YouTube",
-      "updated": "2026-12-17T08:21:12Z"
+      "updated": "2026-12-17T17:11:09Z"
     },
     {
       "id": "youtube-icDJJisUTik",
@@ -109,12 +109,40 @@
       "title": "Pinterest Room Decor for Just ₹291! 😍 | Flipkart Finds #Shorts",
       "url": "https://www.youtube.com/watch?v=_0N3F9zCEkA",
       "published": "2026-12-11T13:30:37+00:00",
-      "summary": "148 public views",
+      "summary": "149 public views",
       "source": "YouTube",
-      "updated": "2026-12-17T03:12:16Z"
+      "updated": "2026-12-17T17:11:09Z"
     }
   ],
   "events": [
+    {
+      "title": "Rechargeable Study Lamp Under ₹350 💡 | 7 Days, 7 Finds • Ep 1 #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-17T17:11:09Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=HXh_Tjt1b4A"
+    },
+    {
+      "title": "2 Mini Handbags Under ₹350 🦋 | 3 Zip Compartments Each #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-17T17:11:09Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=Ld68WCbqdSk"
+    },
+    {
+      "title": "360° Mobile Stand Under ₹300 | Portronics Mobot III #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-17T17:11:09Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=hhwaWFzDQK4"
+    },
+    {
+      "title": "Pinterest Room Decor for Just ₹291! 😍 | Flipkart Finds #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-17T17:11:09Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=_0N3F9zCEkA"
+    },
     {
       "title": "Rechargeable Study Lamp Under ₹350 💡 | 7 Days, 7 Finds • Ep 1 #Shorts",
       "source": "YouTube",
