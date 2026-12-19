@@ -1,25 +1,25 @@
 {
-  "lastAttempt": "2026-12-19T03:09:12Z",
+  "lastAttempt": "2026-12-19T08:07:54Z",
   "lastSuccess": "2026-12-10T21:59:44Z",
   "sources": {
     "Instagram": {
       "url": "https://www.instagram.com/thelittlefindsbyme/",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-19T03:09:12Z",
+      "lastAttempt": "2026-12-19T08:07:54Z",
       "error": "Instagram refresh needs authorization from the account owner.",
       "count": 1
     },
     "YouTube": {
       "url": "https://www.youtube.com/@thelittlefindsbyme",
-      "lastSuccess": "2026-12-19T03:09:12Z",
-      "lastAttempt": "2026-12-19T03:09:12Z",
+      "lastSuccess": "2026-12-19T08:07:54Z",
+      "lastAttempt": "2026-12-19T08:07:54Z",
       "error": null,
       "count": 9
     },
     "Linktree": {
       "url": "https://linktr.ee/thelittlefindsbyme",
       "lastSuccess": "2026-12-10T21:59:44Z",
-      "lastAttempt": "2026-12-19T03:09:12Z",
+      "lastAttempt": "2026-12-19T08:07:54Z",
       "error": "Linktree refresh needs an authorized connection. The last verified listings are shown.",
       "count": 1
     }
@@ -49,9 +49,9 @@
       "title": "11 Makeup Items in One Blue Heaven Bridal Kit 💄 | 7 Days, 7 Finds • Ep 3 #Shorts",
       "url": "https://www.youtube.com/watch?v=rkVByUMpVmg",
       "published": "2026-12-19T02:30:18+00:00",
-      "summary": "20 public views",
+      "summary": "72 public views",
       "source": "YouTube",
-      "updated": "2026-12-19T03:09:12Z"
+      "updated": "2026-12-19T08:07:54Z"
     },
     {
       "id": "youtube-Nu_EGijpurA",
@@ -59,9 +59,9 @@
       "title": "3 Sling Bags for ₹330 👜 | 7 Days, 7 Finds • Ep 2 #Shorts",
       "url": "https://www.youtube.com/watch?v=Nu_EGijpurA",
       "published": "2026-12-18T02:30:15+00:00",
-      "summary": "86 public views",
+      "summary": "92 public views",
       "source": "YouTube",
-      "updated": "2026-12-19T03:09:12Z"
+      "updated": "2026-12-19T08:07:54Z"
     },
     {
       "id": "youtube-HXh_Tjt1b4A",
@@ -135,6 +135,20 @@
     }
   ],
   "events": [
+    {
+      "title": "11 Makeup Items in One Blue Heaven Bridal Kit 💄 | 7 Days, 7 Finds • Ep 3 #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-19T08:07:54Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=rkVByUMpVmg"
+    },
+    {
+      "title": "3 Sling Bags for ₹330 👜 | 7 Days, 7 Finds • Ep 2 #Shorts",
+      "source": "YouTube",
+      "date": "2026-12-19T08:07:54Z",
+      "type": "Updated",
+      "url": "https://www.youtube.com/watch?v=Nu_EGijpurA"
+    },
     {
       "title": "11 Makeup Items in One Blue Heaven Bridal Kit 💄 | 7 Days, 7 Finds • Ep 3 #Shorts",
       "source": "YouTube",
